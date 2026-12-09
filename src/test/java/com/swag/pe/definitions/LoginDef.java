@@ -8,6 +8,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.annotations.Steps;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 
 public class LoginDef {
 
@@ -34,16 +35,16 @@ public class LoginDef {
 
     @When("intenta enviar una consulta vacia al asistente IA")
     public void sendEmptyPromptToIA() {
-        url.navigateTo("http://localhost:8000/dashboard"); // Cambia por la ruta donde está tu chat IA
-        // Simula clic en el botón submit del formulario sin escribir texto
-        login.getDriver().findElement(org.openqa.selenium.By.xpath("//form//button[@type='submit']")).click();
+        url.navigateTo("http://localhost:8000/dashboard");
+        login.getDriver().findElement(By.xpath("//main//form//button[@type='submit']")).click();
     }
 
     @Then("el sistema debe impedir el envio y mantener al usuario en la vista de consulta")
     public void verifyEmptyPromptBlocked() {
-        // Verifica que no ocurrió error 500 ni redirección inesperada
         String pageSource = login.getDriver().getPageSource();
+        String currentUrl = login.getDriver().getCurrentUrl();
         Assert.assertFalse(pageSource.contains("Server Error") || pageSource.contains("500"));
+        Assert.assertFalse(currentUrl.contains("/login"));
     }
 
     @Then("deberia ingresar al panel principal de AnatomyIA")
@@ -54,5 +55,15 @@ public class LoginDef {
     @Then("deberia visualizar un mensaje de error de autenticacion")
     public void systemShowErrorMessage() {
         Assert.assertTrue(validate.errorIsVisible());
+    }
+
+    @When("intenta navegar directamente a la ruta exclusiva de docente")
+    public void studentTriesToAccessDocenteUrl() {
+        url.navigateTo("http://localhost:8000/docente/retroalimentacion");
+    }
+
+    @Then("el sistema debe bloquear el acceso a la vista de docente")
+    public void systemBlocksDocenteAccess() {
+        Assert.assertTrue(validate.isDocenteAccessBlocked());
     }
 }

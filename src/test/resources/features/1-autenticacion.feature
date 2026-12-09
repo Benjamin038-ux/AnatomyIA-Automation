@@ -10,7 +10,7 @@ Feature: CP-MOD-01 Validacion de Autenticacion (Caja Negra)
   @CP-02 @ValorLimite
   Scenario: CP-02 Rechazo de inicio de sesion con contrasena en limite inferior (7 caracteres)
     Given el usuario abre la plataforma AnatomyIA
-    When ingresa su correo "estudiante@universidad.edu" y contrasena "password123"
+    When ingresa su correo "estudiante@universidad.edu" y contrasena "1234567"
     Then deberia visualizar un mensaje de error de autenticacion
 
   @CP-03 @ParticionInvalida

@@ -14,4 +14,9 @@ public class ValidationStep extends ValidationPage {
     public boolean errorIsVisible() {
         return errorMessageIsVisible();
     }
+
+    @Step("Validar bloqueo de acceso a vista docente")
+    public boolean isDocenteAccessBlocked() {
+        return docenteAccessIsBlocked();
+    }
 }

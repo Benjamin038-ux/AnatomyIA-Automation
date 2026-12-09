@@ -15,7 +15,14 @@ public class ValidationPage extends PageObject {
     public boolean dashboardIsVisible() {
     waitFor(2).seconds();
     return !getDriver().getCurrentUrl().contains("/login");
-}
+    }
+
+    public boolean docenteAccessIsBlocked() {
+    waitFor(1).seconds();
+    String currentUrl = getDriver().getCurrentUrl();
+    String pageSource = getDriver().getPageSource();
+    return !currentUrl.contains("/docente") || pageSource.contains("403") || pageSource.contains("Forbidden");
+    }
 
     public boolean errorMessageIsVisible() {
         return lbl_errorMessage.isCurrentlyVisible();

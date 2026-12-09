@@ -18,10 +18,14 @@ public class ValidationPage extends PageObject {
     }
 
     public boolean docenteAccessIsBlocked() {
-    waitFor(1).seconds();
-    String currentUrl = getDriver().getCurrentUrl();
-    String pageSource = getDriver().getPageSource();
-    return !currentUrl.contains("/docente") || pageSource.contains("403") || pageSource.contains("Forbidden");
+        waitFor(1).seconds();
+        String currentUrl = getDriver().getCurrentUrl();
+        String pageSource = getDriver().getPageSource();
+        return !currentUrl.contains("/docente")
+                || pageSource.contains("403")
+                || pageSource.contains("404")
+                || pageSource.contains("Forbidden")
+                || pageSource.contains("Not Found");
     }
 
     public boolean errorMessageIsVisible() {

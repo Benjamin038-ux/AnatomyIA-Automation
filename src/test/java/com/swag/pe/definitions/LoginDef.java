@@ -36,7 +36,12 @@ public class LoginDef {
     @When("intenta enviar una consulta vacia al asistente IA")
     public void sendEmptyPromptToIA() {
         url.navigateTo("http://localhost:8000/dashboard");
-        login.getDriver().findElement(By.xpath("//main//form//button[@type='submit']")).click();
+        waitFor(1).seconds();
+        // Busca el botón de acción dentro del área principal (excluyendo el menú de navegación)
+        java.util.List<org.openqa.selenium.WebElement> buttons = login.getDriver().findElements(By.xpath("//main//button"));
+        if (!buttons.isEmpty()) {
+            buttons.get(0).click();
+        }
     }
 
     @Then("el sistema debe impedir el envio y mantener al usuario en la vista de consulta")

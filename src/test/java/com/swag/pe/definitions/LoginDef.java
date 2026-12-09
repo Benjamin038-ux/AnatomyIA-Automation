@@ -47,8 +47,8 @@ public class LoginDef {
     public void verifyEmptyPromptBlocked() {
         String pageSource = login.getDriver().getPageSource();
         String currentUrl = login.getDriver().getCurrentUrl();
-        Assert.assertFalse(pageSource.contains("Server Error") || pageSource.contains("500"));
-        Assert.assertFalse(currentUrl.contains("/login"));
+        Assert.assertFalse(pageSource.contains("500 | Server Error") || pageSource.contains("Whoops, something went wrong"));
+        Assert.assertTrue(currentUrl.contains("/dashboard"));
     }
 
     @Then("deberia ingresar al panel principal de AnatomyIA")

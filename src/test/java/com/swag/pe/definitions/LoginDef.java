@@ -35,12 +35,11 @@ public class LoginDef {
 
     @When("intenta enviar una consulta vacia al asistente IA")
     public void sendEmptyPromptToIA() {
-        url.navigateTo("http://localhost:8000/dashboard");
-        waitFor(1).seconds();
-        // Busca el botón de acción dentro del área principal (excluyendo el menú de navegación)
-        java.util.List<org.openqa.selenium.WebElement> buttons = login.getDriver().findElements(By.xpath("//main//button"));
-        if (!buttons.isEmpty()) {
-            buttons.get(0).click();
+    url.navigateTo("http://localhost:8000/dashboard");
+    login.waitFor(1).seconds();
+    java.util.List<org.openqa.selenium.WebElement> buttons = login.getDriver().findElements(By.xpath("//main//button"));
+    if (!buttons.isEmpty()) {
+        buttons.get(0).click();
         }
     }
 
